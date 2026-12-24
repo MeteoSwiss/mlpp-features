@@ -74,7 +74,7 @@ class TestFeatures:
         assert all([coord in KEEP_STA_COORDS + list(da.dims) for coord in da.coords])
         assert all([dim in da.coords for dim in da.dims])
 
-    @pytest.mark.parametrize("pipeline,", pipelines)
+    @pytest.mark.parametrize("pipeline", pipelines)
     def test_uses_newest_arrived_run(self, pipeline):
         """The newest run is used only once it has arrived"""
         nwp = _with_long_leadtimes(self._nwp)  # runs at 00, 12 and 00 (+1 day)
