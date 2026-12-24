@@ -1030,7 +1030,7 @@ def model_id(
         ]
         * len(reftimes),
         dims="forecast_reference_time",
-        coords={"forecast_reference_time": reftimes},
+        coords={"forecast_reference_time": reftimes.astype("datetime64[ns]")},
     )
 
 
