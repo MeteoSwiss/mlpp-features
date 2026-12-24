@@ -1030,7 +1030,7 @@ def model_id(
         ]
         * len(reftimes),
         dims="forecast_reference_time",
-        coords={"forecast_reference_time": reftimes},
+        coords={"forecast_reference_time": reftimes.astype("datetime64[ns]")},
     )
 
 
@@ -1690,10 +1690,11 @@ def wind_from_direction_ensavg(
     data: Dict[str, xr.Dataset], stations, reftimes, leadtimes, **kwargs
 ) -> xr.DataArray:
     """
-    Calculate ensemble mean of wind direction
+    Calculate the circular ensemble mean of wind direction
     """
     d = wind_from_direction_ens(data, stations, **kwargs)
-    return d.mean("realization").to_dataset().mlpp.align_time(reftimes, leadtimes)
+    d = d.to_dataset().mlpp.circmean("realization").astype("float32")
+    return d.mlpp.align_time(reftimes, leadtimes)
 
 
 @out_format(units="degrees")
