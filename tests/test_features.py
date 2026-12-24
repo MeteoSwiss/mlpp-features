@@ -26,7 +26,7 @@ class TestFeatures:
         self._terrain = terrain_dataset(1e4)
         self._stations = stations_dataframe()
 
-    @pytest.mark.parametrize("pipeline,", pipelines)
+    @pytest.mark.parametrize("pipeline", pipelines)
     def test_raise_keyerror(self, pipeline):
         """Test that all features raise a KeyError when called with empty inputs"""
         empty_data = {
@@ -37,7 +37,7 @@ class TestFeatures:
         with pytest.raises(KeyError):
             pipeline(empty_data, None, None, None)
 
-    @pytest.mark.parametrize("pipeline,", pipelines)
+    @pytest.mark.parametrize("pipeline", pipelines)
     def test_features(self, pipeline):
         """"""
         data = {
