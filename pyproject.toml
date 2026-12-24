@@ -6,7 +6,7 @@ authors = ["Daniele Nerini"]
 license = "BSD 3-Clause License"
 
 [tool.poetry.dependencies]
-python = ">= 3.9, < 3.13"
+python = ">=3.11, <3.13"
 scipy = "*"
 pandas = "*"
 xarray = "*"
@@ -18,7 +18,7 @@ numpy = "*"
 black = "*"
 pytest = "*"
 isort = "*"
-zarr = "*"
+zarr = "<3"
 dask = "*"
 seaborn = "*"
 matplotlib = "*"
