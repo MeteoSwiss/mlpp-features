@@ -50,10 +50,10 @@ def out_format(
             elif isinstance(out, xr.DataArray):
                 out = out.rename(fn.__name__)
 
-            # drop coordinates
-            out = out.drop_vars(
-                [c for c in out.coords if c not in list(out.dims) + KEEP_STA_COORDS]
-            )
+            # drop coordinates, but keep the arrival time of data not yet aligned with
+            # the reftimes: `align_time` needs it to skip runs that had not arrived
+            keep = list(out.dims) + KEEP_STA_COORDS + ["arrival_time"]
+            out = out.drop_vars([c for c in out.coords if c not in keep])
 
             if units is not None:
                 out.attrs["units"] = units
